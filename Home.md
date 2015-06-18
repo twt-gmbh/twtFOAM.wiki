@@ -18,3 +18,5 @@ So far, 3 special options are provided to exchange additional geometry and visib
                              (Not applicable for parrun.)
 
 A simple binary file format is used to achieve efficient input and output (for now cf. [VisibilityIO.C](https://github.com/twt-gmbh/OpenFOAM-dev/blob/master/applications/utilities/preProcessing/viewFactorsGen/VisibilityIO.C)).
+
+Further modifications are possible for alternative view factor calculations or even solvers.
