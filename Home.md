@@ -33,6 +33,7 @@ It depends on the arch type and for now is as follows:
 	test point id        uint
 	test point coords    float[3]
 	# of visible labels  uint
+	visible labels       uint[# of visible labels]
 
 (file tail: copy of the file header)
 
