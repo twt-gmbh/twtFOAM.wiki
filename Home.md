@@ -2,6 +2,7 @@
 ## viewFactorsGen
 viewFactorsGen was modified to ease the development of alternative methods for visibility testing.
 
+### Command line
 So far, 3 special options are provided to exchange additional geometry and visibility data:
 
         -mode raytracing     Use raytracing to estimate the visibility of coarse
@@ -17,6 +18,23 @@ So far, 3 special options are provided to exchange additional geometry and visib
                              and generate F.
                              (Not applicable for parrun.)
 
-A simple binary file format is used to achieve efficient input and output (for now cf. [VisibilityIO.C](https://github.com/twt-gmbh/OpenFOAM-dev/blob/master/applications/utilities/preProcessing/viewFactorsGen/VisibilityIO.C)).
+### File format
+A simple binary file format is used to achieve efficient input and output of visibility information.
+It depends on the arch type and for now is as follows:
 
+(file header:)
+
+	magic                char[16]
+	version              float
+	# of test points     uint
+
+(for each test point:)
+
+	test point id        uint
+	test point coords    float[3]
+	# of visible labels  uint
+
+(file tail: copy of the file header)
+
+### Development
 Further modifications are possible for alternative view factor calculations or even solvers.
